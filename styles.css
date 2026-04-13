@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #111;
+}
+
+#panorama {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+.sound-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.sound-toggle:hover {
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    transform: scale(1.05);
+}
+
+.navigation-container {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 1200px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 15px 20px;
+    z-index: 100;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+#scrollContainer {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 15px;
+    padding: 15px 5px;
+    flex-grow: 1;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+#scrollContainer::-webkit-scrollbar {
+    display: none;
+}
+
+.item {
+    flex: 0 0 auto;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-radius: 12px;
+}
+
+.item > div {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding-bottom: 12px;
+    color: #ddd;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 140px;
+}
+
+.item img {
+    width: 100%;
+    height: 85px;
+    object-fit: cover;
+    border-radius: 12px 12px 0 0;
+    margin-bottom: 10px;
+    transition: filter 0.3s ease;
+    filter: brightness(0.8);
+}
+
+.item:hover {
+    transform: translateY(-15px);
+}
+
+.item:hover > div {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.item:hover img {
+    filter: brightness(1.1);
+}
+
+#scrollLeft, #scrollRight {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#scrollLeft:hover, #scrollRight:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+    transform: scale(1.1);
+}
+
+#scrollLeft::before, #scrollRight::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-top: 3px solid white;
+    border-right: 3px solid white;
+    display: inline-block;
+}
+
+#scrollLeft::before {
+    transform: rotate(-135deg);
+    margin-left: 6px;
+}
+
+#scrollRight::before {
+    transform: rotate(45deg);
+    margin-right: 6px;
+}
+
+div[name="Image3"] {
+    max-width: 100vw !important;
+    width: 100% !important;
+    height: auto !important;
+}
+
+div[name="Image3"] img {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain;
+    object-position: left top;
+}
+
+@media (max-width: 768px) {
+    .navigation-container {
+        width: 100%;
+        bottom: 10px;
+        border-radius: 15px;
+        padding: 10px;
+    }
+    .item > div {
+        width: 110px;
+        font-size: 11px;
+    }
+    .item img {
+        height: 70px;
+    }
+    #scrollLeft, #scrollRight {
+        width: 35px;
+        height: 35px;
+    }
+}
